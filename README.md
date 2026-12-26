@@ -10,7 +10,7 @@ Bản thử nghiệm xử lý ảnh hoặc video cục bộ. Mỗi cảnh báo �
 
 **Git chỉ chứa mã nguồn, tài liệu và kiểm thử.** Nếu máy đã có `.venv`, bốn trọng số và video mẫu, chuyển thẳng đến [Chạy thử](#chạy-thử).
 
-Trên máy mới, đăng nhập GitHub bằng tài khoản có quyền đọc kho rồi chạy trong PowerShell.
+Trên máy mới có Git, mở PowerShell và tải mã nguồn công khai.
 
 ~~~powershell
 git clone https://github.com/quoctata2911/QUOC_CV.git
