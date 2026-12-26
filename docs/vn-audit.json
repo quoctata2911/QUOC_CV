@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "purpose": "Qualitative review of selected groups only. Assistant visual annotations, not independently human-verified. Other objects are unlabelled. No confirmed without_helmet examples.",
+  "coordinates": "Full original image pixels [x1, y1, x2, y2), right and bottom exclusive. Video frames start at 0.",
+  "sources": {
+    "data/samples/hcmc.jpg": {
+      "author": "Christophe95",
+      "url": "https://commons.wikimedia.org/wiki/File:Motorcycles_in_Ho_Chi_Minh_City.jpg",
+      "sha256": "536425fc7fffd325fa547dd8b7a187850fa205b9fbf674df8ae9a287a4020888"
+    },
+    "data/samples/smile.jpg": {
+      "author": "Jay.Jarosz",
+      "url": "https://commons.wikimedia.org/wiki/File:Smile_in_Traffic.jpg",
+      "sha256": "30611af1c3c1c495bd48ea5757f7cf17a548aa26d823aa1bd55667e04a217f4c"
+    },
+    "data/samples/saigon.webm": {
+      "author": "Karel Bilek",
+      "url": "https://commons.wikimedia.org/wiki/File:Saigon_traffic-oVbn3HeLDA0.webm",
+      "sha256": "a132616757361db084f10de228163d2d75ed93c9fd5fc1e28ef942e74c01ae5f"
+    }
+  },
+  "samples": [
+    {
+      "path": "data/samples/hcmc.jpg", "frame": null, "size": [4032, 3024],
+      "roi": [2220, 1540, 2720, 2280],
+      "groups": [
+        {
+          "box": [2268, 1583, 2685, 2251],
+          "heads": [
+            {"box": [2387, 1583, 2478, 1664], "status": "with_helmet"},
+            {"box": [2460, 1669, 2543, 1755], "status": "uncertain", "occluded": true}
+          ],
+          "plates": [[2269, 2071, 2362, 2150]]
+        }
+      ]
+    },
+    {
+      "path": "data/samples/smile.jpg", "frame": null, "size": [4546, 3247],
+      "roi": [535, 1340, 2110, 3247],
+      "groups": [
+        {
+          "box": [598, 1420, 2054, 3247], "occluded": true,
+          "heads": [{"box": [873, 1421, 1468, 2045], "status": "with_helmet"}],
+          "plates": []
+        }
+      ]
+    },
+    {
+      "path": "data/samples/saigon.webm", "frame": 60, "size": [1920, 1080],
+      "roi": [519, 555, 865, 1080],
+      "groups": [
+        {
+          "box": [553, 583, 849, 1080], "occluded": true,
+          "heads": [{"box": [602, 583, 686, 645], "status": "with_helmet"}],
+          "plates": [[660, 976, 746, 1045]]
+        }
+      ]
+    },
+    {
+      "path": "data/samples/saigon.webm", "frame": 455, "size": [1920, 1080],
+      "roi": [103, 505, 403, 839],
+      "groups": [
+        {
+          "box": [118, 530, 261, 819], "occluded": true,
+          "heads": [{"box": [161, 531, 212, 574], "status": "with_helmet"}],
+          "plates": [[157, 718, 213, 747]]
+        },
+        {
+          "box": [274, 530, 389, 774],
+          "heads": [{"box": [307, 531, 350, 565], "status": "with_helmet"}],
+          "plates": [[304, 667, 347, 692]]
+        }
+      ]
+    },
+    {
+      "path": "data/samples/saigon.webm", "frame": 600, "size": [1920, 1080],
+      "roi": [489, 632, 748, 1080],
+      "groups": [
+        {
+          "box": [505, 658, 723, 1080],
+          "heads": [{"box": [578, 658, 648, 707], "status": "with_helmet"}],
+          "plates": [[620, 909, 689, 962]]
+        }
+      ]
+    },
+    {
+      "path": "data/samples/saigon.webm", "frame": 805, "size": [1920, 1080],
+      "roi": [846, 577, 1076, 987],
+      "groups": [
+        {
+          "box": [873, 600, 1063, 964], "occluded": true,
+          "heads": [{"box": [950, 600, 1004, 653], "status": "with_helmet"}],
+          "plates": [[989, 866, 1050, 907]]
+        }
+      ]
+    },
+    {
+      "path": "data/samples/saigon.webm", "frame": 1040, "size": [1920, 1080],
+      "roi": [560, 640, 780, 1080],
+      "groups": [
+        {
+          "box": [585, 668, 762, 1080], "occluded": true,
+          "heads": [{"box": [653, 668, 717, 732], "status": "with_helmet"}],
+          "plates": [[662, 935, 723, 982]]
+        }
+      ]
+    },
+    {
+      "path": "data/samples/saigon.webm", "frame": 1335, "size": [1920, 1080],
+      "roi": [224, 731, 451, 1080],
+      "groups": [
+        {
+          "box": [241, 758, 432, 1080], "occluded": true,
+          "heads": [{"box": [315, 758, 373, 822], "status": "with_helmet"}],
+          "plates": [[249, 1015, 317, 1061]]
+        }
+      ]
+    }
+  ]
+}
