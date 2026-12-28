@@ -2,9 +2,13 @@
 
 Ngày chạy 27/12/2026. OCR v2 đọc đúng **115/161 ảnh biển số cắt sẵn**. Khi ghép các mô hình trên video, hệ thống phát 7 cảnh báo. Xem lại video gốc cho thấy người được đánh dấu có vẻ đội mũ trong ít nhất 6 trường hợp. Cần cải thiện bước nhận diện mũ và ghép người với xe trước khi dùng kết quả để thống kê.
 
-[Video đã làm mờ](video/preview.mp4) · [Bảng cảnh báo](video/events.csv) · [Cấu hình](config-da-chay.yaml) · [Kết quả xử lý video](video/summary.json) · [Nhật ký huấn luyện](train/)
+[Video gốc rõ 1080p](https://commons.wikimedia.org/wiki/File:Saigon_traffic-oVbn3HeLDA0.webm) · [MP4 đã làm mờ và vẽ khung](video/preview.mp4) · [Bảng cảnh báo](video/events.csv) · [Cấu hình](config-da-chay.yaml) · [Kết quả xử lý video](video/summary.json) · [Nhật ký huấn luyện](train/)
 
 ## 1. Xem từng cảnh báo
+
+**Vì sao cảnh đường phố bị mờ nhưng khung màu vẫn rõ?** Hệ thống phân tích video gốc. Khi xuất bản công khai, chương trình thu nhỏ toàn cảnh xuống 72 × 40 pixel, phóng lên 1280 × 720 rồi mới vẽ khung và nhãn. Vì vậy ảnh dưới chỉ phù hợp để tìm mã xe và thời điểm cần xem lại.
+
+Muốn kiểm tra chi tiết mũ, [mở bản gốc từ giây 25](https://upload.wikimedia.org/wikipedia/commons/c/c6/Saigon_traffic-oVbn3HeLDA0.webm#t=25). Nếu đã có mô hình, làm theo [hướng dẫn xuất bản rõ có khung trên máy](../../README.md#xem-bản-rõ-có-khung-theo-dõi-trên-máy).
 
 ![Khung 779 của video Gò Vấp, mã 1679 có khung màu cam ở giữa ảnh](video/evidence/1679.jpg)
 

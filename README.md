@@ -1,14 +1,54 @@
 # QUOC CV · Phát hiện dấu hiệu không đội mũ và đọc biển số xe máy
 
-Bản thử nghiệm xử lý ảnh hoặc video cục bộ. Mỗi cảnh báo đưa người xem đến một xe và một thời điểm cần đối chiếu. Không suy luận danh tính, tuổi, chất lượng mũ hay việc cài quai. Các trường hợp bị khuất hoặc khó ghép xe có thể bị bỏ sót.
+*Helmet Violation Detection and License Plate Recognition System for Motorcyclists*
 
-**[Xem ảnh, video và kết quả OCR v2](docs/ket-qua-v2/README.md)**
+Hệ thống theo dõi từng xe máy, tìm dấu hiệu người trên xe không đội mũ và thử đọc biển số hai dòng. Mỗi cảnh báo gắn với một thời điểm và một ảnh để người xem kiểm tra. Hệ thống chưa xác định được chất lượng mũ, cách cài quai hay một vi phạm đã xảy ra.
 
-OCR v2 đọc đúng trọn vẹn 115/161 ảnh biển số cắt sẵn. Trên đoạn phim Gò Vấp, hệ thống đưa ra 7 cảnh báo cần xem lại. Ít nhất 6 cảnh báo có dấu hiệu báo nhầm khi đối chiếu với video gốc.
+## Xem video Gò Vấp
+
+| Bạn muốn xem gì? | Mở tại đây |
+|---|---|
+| Hình rõ, chưa vẽ khung | [Video gốc 1920 × 1080 trên Wikimedia](https://commons.wikimedia.org/wiki/File:Saigon_traffic-oVbn3HeLDA0.webm) |
+| Xe nào được hệ thống đánh dấu | [Tải MP4 có khung theo dõi, đã làm mờ](https://raw.githubusercontent.com/quoctata2911/QUOC_CV/main/docs/ket-qua-v2/video/preview.mp4) |
+| Mốc thời gian và ảnh của từng xe | [7 cảnh báo kèm ảnh](docs/ket-qua-v2/README.md) và [bảng CSV](docs/ket-qua-v2/video/events.csv) |
+| Tham số và kết quả máy ghi lại | [Cấu hình đã chạy](docs/ket-qua-v2/config-da-chay.yaml) và [tóm tắt JSON](docs/ket-qua-v2/video/summary.json) |
+
+**Vì sao video trên GitHub bị mờ?** Sau khi mô hình xử lý xong mỗi khung hình, [hàm xuất video](quoccv/infer.py) thu nhỏ cảnh xuống 72 × 40 pixel rồi phóng lên 1280 × 720. Chương trình còn che vùng đầu, biển số và ẩn chuỗi ký tự trong CSV. Bước này giúp bảo vệ người đi đường khi chia sẻ. Mô hình lấy dữ liệu từ khung hình gốc trước khi làm mờ.
+
+Để đối chiếu, mở [video gốc từ giây 25](https://upload.wikimedia.org/wikipedia/commons/c/c6/Saigon_traffic-oVbn3HeLDA0.webm#t=25) và dừng ở **00:25,97**. Trong ảnh dưới, khung cam `#1679 CHECK` ở giữa là xe cần xem. Khung đỏ `#1566 REVIEW` bên phải thuộc xe khác.
+
+[![Khung 779 đã làm mờ, xe 1679 ở giữa và xe 1566 bên phải](docs/ket-qua-v2/video/evidence/1679.jpg)](docs/ket-qua-v2/video/evidence/1679.jpg)
+
+`HELMET` là thấy mũ. `CHECK` là có dấu hiệu đầu trần trong khung hiện tại. `REVIEW` là đã đủ số khung để đề nghị kiểm tra. `?` là chưa rõ. Ảnh minh họa có thể được chọn trước lúc phát cảnh báo.
+
+*Nguồn ảnh và video [Saigon traffic, Karel Bilek, 29/05/2019](https://commons.wikimedia.org/wiki/File:Saigon_traffic-oVbn3HeLDA0.webm). Nhóm đã làm mờ, che chi tiết, thêm khung và bỏ âm thanh. Bản xử lý dùng [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*
+
+### Xem bản rõ có khung theo dõi trên máy
+
+Sau khi [cài đặt và chuẩn bị trọng số](#triển-khai-từ-bản-clone), chạy lệnh sau trong PowerShell. Chọn thư mục đầu ra mới hoặc trống.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m quoccv.infer data/samples/saigon.webm --stride 1 --threshold 0.35 --private --out outputs/xem-ro
+Invoke-Item .\outputs\xem-ro\preview.mp4
+~~~
+
+**Chế độ `--private` xuất hình rõ** và có thể ghi biển số đầy đủ vào ảnh, HTML và CSV. Chỉ mở trong môi trường được phép. Để chia sẻ, chạy lại từ video gốc, bỏ `--private` và dùng thư mục đầu ra khác. Tăng độ phân giải của MP4 đã làm mờ không khôi phục được chi tiết.
+
+Lệnh trên dùng mô hình demo mặc định. Với gói OCR v2 cục bộ, thêm `--profile runs/ocr_v2` để dùng đúng bốn trọng số của lượt đo bên dưới. Bản v2 cần mã nguồn, hồ sơ và trọng số trong gói đó.
+
+## Kết quả thử nghiệm ngày 27/12/2026
+
+| Phép thử | Kết quả | Cách hiểu |
+|---|---|---|
+| Tìm đầu trần trên 237 ảnh EdgeVision | F1 86,0% tại ngưỡng 0,35 | Đo theo vùng đầu, trước khi ghép với xe. |
+| OCR v2 trên 161 ảnh biển cắt sẵn | Đúng toàn bộ chuỗi ở 115 ảnh (71,43%) | Chưa tính lỗi phát hiện và cắt biển từ video. |
+| Video Gò Vấp dài 46,77 giây | 7 cảnh báo, 1 xe có 13 lượt đọc cùng chuỗi | Ít nhất 6 cảnh báo có dấu hiệu báo nhầm. Chưa xác nhận vi phạm nào. |
 
 [![Kết quả so sánh hai bộ đọc biển số trên cùng tập kiểm thử](docs/ket-qua-v2/ocr-test.png)](docs/ket-qua-v2/README.md)
 
-**[Kết quả thực nghiệm](docs/ket-qua.md)** · [Dữ liệu và giấy phép](docs/du-lieu.md) · [Bối cảnh pháp lý Việt Nam](docs/phap-ly.md)
+[Biểu đồ huấn luyện](docs/ket-qua-v2/huan-luyen.png) · [Số liệu từng vòng](docs/ket-qua-v2/train/) · [Kiểm tra theo lớp](docs/ket-qua-v2/detectors.json) · [So sánh OCR](docs/ket-qua-v2/ocr/comparison.json)
+
+**[Kết quả bản demo](docs/ket-qua.md)** · [Dữ liệu và giấy phép](docs/du-lieu.md) · [Bối cảnh pháp lý Việt Nam](docs/phap-ly.md)
 
 Ứng dụng chạy từ dòng lệnh, xử lý từng tệp rồi tạo báo cáo HTML xem ngoại tuyến. Đầu vào phải là tệp trên máy. Phiên bản này chưa có dịch vụ web hoặc kết nối camera RTSP.
 
@@ -87,11 +127,11 @@ Nếu bỏ `--out`, chương trình tạo thư mục mới theo thời gian tron
 | `--groups` | Thử theo dõi khung bao cả người và xe từ mô hình đầu thay cho mô hình xe riêng. |
 | `--private` | Xuất hình rõ. Với video, ghi chuỗi biển khi đủ phiếu. Với ảnh, `observations.json` có thể chứa ngay kết quả OCR của một lần đọc. Chỉ dùng trong môi trường kiểm soát. Mặc định làm mờ toàn cảnh, che vùng đầu và biển đã phát hiện, ẩn chuỗi biển. Kiểm tra lại trước khi chia sẻ. |
 
-## Luồng xử lý
+## Luồng xử lý của bản demo
 
 1. [Bộ phát hiện và theo dõi](quoccv/vision.py) dùng `bike.pt` để tìm xe máy và mũ. ByteTrack theo dõi xe theo thời gian. `head_mix.pt` phát hiện vùng đầu có mũ hoặc đầu trần. Các lớp được đọc theo tên vì thứ tự nhãn giữa các bộ khác nhau.
 2. Ghép từng vùng đầu vào xe dựa trên vị trí tương đối và kích thước. Nếu hai xe có điểm ghép quá gần nhau, bỏ qua vùng đó. Hai người trên một xe có thể khác trạng thái. Không gán vai trò lái xe hay người ngồi sau khi thiếu nhãn. Khi hai dự đoán đối lập chồng lên cùng vùng đầu, hệ thống giữ trạng thái chưa rõ.
-3. Khi có dấu hiệu đầu trần hoặc trong khoảng ngắn sau cảnh báo, `plate_mix.pt` tìm biển trên vùng xe ở độ phân giải gốc. Hệ thống bỏ qua biển mơ hồ và chỉ đọc vùng cắt ít nhất 38 × 24 pixel, có tỷ lệ rộng/cao từ 0,65 đến 2,3. [Mô hình OCR](quoccv/ocr.py) dùng CNN, GRU hai chiều và CTC để đọc dòng trên rồi dòng dưới. Ảnh được chuyển sang thang xám và đổi kích thước thành 128 × 64. **Chưa có bước nắn biển nghiêng hoặc hiệu chỉnh phối cảnh khi suy luận.** Mô hình chỉ được học với các biến đổi góc nhỏ khi huấn luyện.
+3. Khi có dấu hiệu đầu trần hoặc trong khoảng ngắn sau cảnh báo, `plate_mix.pt` tìm biển trên vùng xe ở độ phân giải gốc. Hệ thống bỏ qua biển mơ hồ và chỉ đọc vùng cắt ít nhất 38 × 24 pixel, có tỷ lệ rộng/cao từ 0,65 đến 2,3. [Mô hình OCR](quoccv/ocr.py) dùng CNN, GRU hai chiều và CTC để đọc dòng trên rồi dòng dưới. Ảnh được chuyển sang thang xám và đổi kích thước thành 128 × 64. Bản demo chưa nắn biển nghiêng khi suy luận. OCR v2 trong gói cục bộ có thêm bước nắn theo bốn góc. Mô hình chỉ được học với các biến đổi góc nhỏ khi huấn luyện.
 4. [Bộ tổng hợp](quoccv/events.py) cần tối thiểu 3 khung đầu trần trong 7 khung đã xử lý và nhiều phiếu đầu trần hơn phiếu thấy mũ. Một track phát tối đa một cảnh báo. Nếu mất dấu, track mới có thể tạo cảnh báo lặp. Không tính ID là số người hay số xe duy nhất.
 5. Chỉ giữ biển khi ít nhất 2 lần đọc cùng chuỗi, chiếm ít nhất 60% các lần đọc đạt ngưỡng trong cửa sổ quanh khung minh họa. Mỗi lần đọc cần điểm ký tự thấp nhất từ 0,65 và đúng dạng mô hình được học. Đồng thuận vẫn có thể sai. Mốc giây dùng FPS tệp gốc, phù hợp với video có tốc độ khung hình cố định.
 6. [Chương trình xử lý video](quoccv/infer.py) lưu ảnh, CSV và thống kê, sau đó [tạo báo cáo HTML](quoccv/report.py) để người xem đối chiếu từng cảnh báo với video.
