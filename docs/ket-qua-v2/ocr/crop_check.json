@@ -1,0 +1,106 @@
+{
+  "baseline": {
+    "original_bgr": {
+      "samples": 161,
+      "correct": 85,
+      "exact": 0.5279503105590062,
+      "errors": 171,
+      "cer": 0.12,
+      "accepted": 87,
+      "accepted_correct": 67,
+      "accepted_wrong": 20,
+      "accepted_precision": 0.7701149425287356,
+      "by_source": {
+        "type2": {
+          "samples": 127,
+          "correct": 68
+        },
+        "type3": {
+          "samples": 16,
+          "correct": 11
+        },
+        "type6": {
+          "samples": 18,
+          "correct": 6
+        }
+      }
+    },
+    "38x24": {
+      "samples": 161,
+      "correct": 73,
+      "exact": 0.453416149068323,
+      "errors": 238,
+      "cer": 0.16701754385964912,
+      "accepted": 74,
+      "accepted_correct": 55,
+      "accepted_wrong": 19,
+      "accepted_precision": 0.7432432432432432,
+      "by_source": {
+        "type2": {
+          "samples": 127,
+          "correct": 61
+        },
+        "type3": {
+          "samples": 16,
+          "correct": 9
+        },
+        "type6": {
+          "samples": 18,
+          "correct": 3
+        }
+      }
+    }
+  },
+  "v2": {
+    "original_bgr": {
+      "samples": 161,
+      "correct": 115,
+      "exact": 0.7142857142857143,
+      "errors": 106,
+      "cer": 0.07438596491228071,
+      "accepted": 114,
+      "accepted_correct": 107,
+      "accepted_wrong": 7,
+      "accepted_precision": 0.9385964912280702,
+      "by_source": {
+        "type2": {
+          "samples": 127,
+          "correct": 90
+        },
+        "type3": {
+          "samples": 16,
+          "correct": 14
+        },
+        "type6": {
+          "samples": 18,
+          "correct": 11
+        }
+      }
+    },
+    "38x24": {
+      "samples": 161,
+      "correct": 103,
+      "exact": 0.639751552795031,
+      "errors": 131,
+      "cer": 0.09192982456140351,
+      "accepted": 92,
+      "accepted_correct": 87,
+      "accepted_wrong": 5,
+      "accepted_precision": 0.9456521739130435,
+      "by_source": {
+        "type2": {
+          "samples": 127,
+          "correct": 81
+        },
+        "type3": {
+          "samples": 16,
+          "correct": 12
+        },
+        "type6": {
+          "samples": 18,
+          "correct": 10
+        }
+      }
+    }
+  }
+}

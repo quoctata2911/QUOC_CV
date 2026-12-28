@@ -2,13 +2,19 @@
 
 Bản thử nghiệm xử lý ảnh hoặc video cục bộ. Mỗi cảnh báo đưa người xem đến một xe và một thời điểm cần đối chiếu. Không suy luận danh tính, tuổi, chất lượng mũ hay việc cài quai. Các trường hợp bị khuất hoặc khó ghép xe có thể bị bỏ sót.
 
+**[Xem ảnh, video và kết quả OCR v2](docs/ket-qua-v2/README.md)**
+
+OCR v2 đọc đúng trọn vẹn 115/161 ảnh biển số cắt sẵn. Trên đoạn phim Gò Vấp, hệ thống đưa ra 7 cảnh báo cần xem lại. Ít nhất 6 cảnh báo có dấu hiệu báo nhầm khi đối chiếu với video gốc.
+
+[![Kết quả so sánh hai bộ đọc biển số trên cùng tập kiểm thử](docs/ket-qua-v2/ocr-test.png)](docs/ket-qua-v2/README.md)
+
 **[Kết quả thực nghiệm](docs/ket-qua.md)** · [Dữ liệu và giấy phép](docs/du-lieu.md) · [Bối cảnh pháp lý Việt Nam](docs/phap-ly.md)
 
 Ứng dụng chạy từ dòng lệnh, xử lý từng tệp rồi tạo báo cáo HTML xem ngoại tuyến. Đầu vào phải là tệp trên máy. Phiên bản này chưa có dịch vụ web hoặc kết nối camera RTSP.
 
 ## Triển khai từ bản clone
 
-**Git chỉ chứa mã nguồn, tài liệu và kiểm thử.** Nếu máy đã có `.venv`, bốn trọng số và video mẫu, chuyển thẳng đến [Chạy thử](#chạy-thử).
+Kho Git có mã nguồn, tài liệu, kiểm thử và kết quả đã che thông tin nhận dạng. Dữ liệu huấn luyện và trọng số nằm ngoài Git. Nếu máy đã có `.venv`, bốn trọng số và video mẫu, chuyển thẳng đến [Chạy thử](#chạy-thử).
 
 Trên máy mới có Git, mở PowerShell và tải mã nguồn công khai.
 

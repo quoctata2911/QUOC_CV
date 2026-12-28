@@ -1,0 +1,354 @@
+{
+  "chosen": "ocr_plus_b_rect",
+  "candidates": {
+    "ocr_remix": {
+      "samples": 183,
+      "correct": 112,
+      "exact": 0.6120218579234973,
+      "errors": 172,
+      "cer": 0.10494203782794387,
+      "accepted": 107,
+      "accepted_correct": 90,
+      "accepted_wrong": 17,
+      "accepted_precision": 0.8411214953271028,
+      "by_source": {
+        "type2": {
+          "samples": 147,
+          "correct": 90
+        },
+        "type3": {
+          "samples": 23,
+          "correct": 19
+        },
+        "type6": {
+          "samples": 13,
+          "correct": 3
+        }
+      }
+    },
+    "ocr_plus": {
+      "samples": 183,
+      "correct": 124,
+      "exact": 0.6775956284153005,
+      "errors": 145,
+      "cer": 0.08846857840146431,
+      "accepted": 123,
+      "accepted_correct": 109,
+      "accepted_wrong": 14,
+      "accepted_precision": 0.8861788617886179,
+      "by_source": {
+        "type2": {
+          "samples": 147,
+          "correct": 96
+        },
+        "type3": {
+          "samples": 23,
+          "correct": 19
+        },
+        "type6": {
+          "samples": 13,
+          "correct": 9
+        }
+      },
+      "gained": 22,
+      "lost": 10
+    },
+    "ocr_plus_b": {
+      "samples": 183,
+      "correct": 134,
+      "exact": 0.73224043715847,
+      "errors": 120,
+      "cer": 0.07321537522879805,
+      "accepted": 131,
+      "accepted_correct": 116,
+      "accepted_wrong": 15,
+      "accepted_precision": 0.8854961832061069,
+      "by_source": {
+        "type2": {
+          "samples": 147,
+          "correct": 106
+        },
+        "type3": {
+          "samples": 23,
+          "correct": 20
+        },
+        "type6": {
+          "samples": 13,
+          "correct": 8
+        }
+      },
+      "gained": 28,
+      "lost": 6
+    },
+    "ocr_plus_views": {
+      "samples": 183,
+      "correct": 135,
+      "exact": 0.7377049180327869,
+      "errors": 123,
+      "cer": 0.075045759609518,
+      "accepted": 133,
+      "accepted_correct": 121,
+      "accepted_wrong": 12,
+      "accepted_precision": 0.9097744360902256,
+      "by_source": {
+        "type2": {
+          "samples": 147,
+          "correct": 106
+        },
+        "type3": {
+          "samples": 23,
+          "correct": 20
+        },
+        "type6": {
+          "samples": 13,
+          "correct": 9
+        }
+      },
+      "gained": 29,
+      "lost": 6
+    },
+    "ocr_plus_rect": {
+      "samples": 183,
+      "correct": 137,
+      "exact": 0.7486338797814208,
+      "errors": 108,
+      "cer": 0.06589383770591824,
+      "accepted": 125,
+      "accepted_correct": 120,
+      "accepted_wrong": 5,
+      "accepted_precision": 0.96,
+      "by_source": {
+        "type2": {
+          "samples": 147,
+          "correct": 107
+        },
+        "type3": {
+          "samples": 23,
+          "correct": 21
+        },
+        "type6": {
+          "samples": 13,
+          "correct": 9
+        }
+      },
+      "gained": 31,
+      "lost": 6
+    },
+    "ocr_plus_b_views": {
+      "samples": 183,
+      "correct": 138,
+      "exact": 0.7540983606557377,
+      "errors": 109,
+      "cer": 0.06650396583282489,
+      "accepted": 140,
+      "accepted_correct": 128,
+      "accepted_wrong": 12,
+      "accepted_precision": 0.9142857142857143,
+      "by_source": {
+        "type2": {
+          "samples": 147,
+          "correct": 110
+        },
+        "type3": {
+          "samples": 23,
+          "correct": 19
+        },
+        "type6": {
+          "samples": 13,
+          "correct": 9
+        }
+      },
+      "gained": 31,
+      "lost": 5
+    },
+    "ocr_plus_b_rect": {
+      "samples": 183,
+      "correct": 141,
+      "exact": 0.7704918032786885,
+      "errors": 100,
+      "cer": 0.06101281269066504,
+      "accepted": 132,
+      "accepted_correct": 124,
+      "accepted_wrong": 8,
+      "accepted_precision": 0.9393939393939394,
+      "by_source": {
+        "type2": {
+          "samples": 147,
+          "correct": 112
+        },
+        "type3": {
+          "samples": 23,
+          "correct": 20
+        },
+        "type6": {
+          "samples": 13,
+          "correct": 9
+        }
+      },
+      "gained": 33,
+      "lost": 4
+    },
+    "ocr_plus+ocr_remix_views": {
+      "samples": 183,
+      "correct": 139,
+      "exact": 0.7595628415300546,
+      "errors": 114,
+      "cer": 0.06955460646735814,
+      "accepted": 116,
+      "accepted_correct": 110,
+      "accepted_wrong": 6,
+      "accepted_precision": 0.9482758620689655,
+      "by_source": {
+        "type2": {
+          "samples": 147,
+          "correct": 109
+        },
+        "type3": {
+          "samples": 23,
+          "correct": 20
+        },
+        "type6": {
+          "samples": 13,
+          "correct": 10
+        }
+      },
+      "gained": 28,
+      "lost": 1
+    },
+    "ocr_plus+ocr_remix_rect": {
+      "samples": 183,
+      "correct": 140,
+      "exact": 0.7650273224043715,
+      "errors": 105,
+      "cer": 0.06406345332519829,
+      "accepted": 112,
+      "accepted_correct": 108,
+      "accepted_wrong": 4,
+      "accepted_precision": 0.9642857142857143,
+      "by_source": {
+        "type2": {
+          "samples": 147,
+          "correct": 109
+        },
+        "type3": {
+          "samples": 23,
+          "correct": 21
+        },
+        "type6": {
+          "samples": 13,
+          "correct": 10
+        }
+      },
+      "gained": 30,
+      "lost": 2
+    },
+    "ocr_plus+ocr_plus_b_views": {
+      "samples": 183,
+      "correct": 141,
+      "exact": 0.7704918032786885,
+      "errors": 104,
+      "cer": 0.06345332519829164,
+      "accepted": 134,
+      "accepted_correct": 125,
+      "accepted_wrong": 9,
+      "accepted_precision": 0.9328358208955224,
+      "by_source": {
+        "type2": {
+          "samples": 147,
+          "correct": 112
+        },
+        "type3": {
+          "samples": 23,
+          "correct": 20
+        },
+        "type6": {
+          "samples": 13,
+          "correct": 9
+        }
+      },
+      "gained": 31,
+      "lost": 2
+    },
+    "ocr_plus+ocr_plus_b_rect": {
+      "samples": 183,
+      "correct": 138,
+      "exact": 0.7540983606557377,
+      "errors": 107,
+      "cer": 0.0652837095790116,
+      "accepted": 128,
+      "accepted_correct": 121,
+      "accepted_wrong": 7,
+      "accepted_precision": 0.9453125,
+      "by_source": {
+        "type2": {
+          "samples": 147,
+          "correct": 109
+        },
+        "type3": {
+          "samples": 23,
+          "correct": 20
+        },
+        "type6": {
+          "samples": 13,
+          "correct": 9
+        }
+      },
+      "gained": 30,
+      "lost": 4
+    },
+    "ocr_plus+ocr_plus_b+ocr_remix_views": {
+      "samples": 183,
+      "correct": 140,
+      "exact": 0.7650273224043715,
+      "errors": 106,
+      "cer": 0.06467358145210494,
+      "accepted": 123,
+      "accepted_correct": 115,
+      "accepted_wrong": 8,
+      "accepted_precision": 0.9349593495934959,
+      "by_source": {
+        "type2": {
+          "samples": 147,
+          "correct": 111
+        },
+        "type3": {
+          "samples": 23,
+          "correct": 19
+        },
+        "type6": {
+          "samples": 13,
+          "correct": 10
+        }
+      },
+      "gained": 30,
+      "lost": 2
+    },
+    "ocr_plus+ocr_plus_b+ocr_remix_rect": {
+      "samples": 183,
+      "correct": 140,
+      "exact": 0.7650273224043715,
+      "errors": 106,
+      "cer": 0.06467358145210494,
+      "accepted": 118,
+      "accepted_correct": 112,
+      "accepted_wrong": 6,
+      "accepted_precision": 0.9491525423728814,
+      "by_source": {
+        "type2": {
+          "samples": 147,
+          "correct": 110
+        },
+        "type3": {
+          "samples": 23,
+          "correct": 20
+        },
+        "type6": {
+          "samples": 13,
+          "correct": 10
+        }
+      },
+      "gained": 31,
+      "lost": 3
+    }
+  }
+}

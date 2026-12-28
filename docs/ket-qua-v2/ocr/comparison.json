@@ -1,0 +1,57 @@
+{
+  "baseline": {
+    "samples": 161,
+    "correct": 86,
+    "exact": 0.5341614906832298,
+    "errors": 170,
+    "cer": 0.11929824561403508,
+    "accepted": 86,
+    "accepted_correct": 66,
+    "accepted_wrong": 20,
+    "accepted_precision": 0.7674418604651163,
+    "by_source": {
+      "type2": {
+        "samples": 127,
+        "correct": 69
+      },
+      "type3": {
+        "samples": 16,
+        "correct": 11
+      },
+      "type6": {
+        "samples": 18,
+        "correct": 6
+      }
+    },
+    "median_ms_single_crop": 2.74
+  },
+  "candidate": {
+    "samples": 161,
+    "correct": 115,
+    "exact": 0.7142857142857143,
+    "errors": 106,
+    "cer": 0.07438596491228071,
+    "accepted": 113,
+    "accepted_correct": 106,
+    "accepted_wrong": 7,
+    "accepted_precision": 0.9380530973451328,
+    "by_source": {
+      "type2": {
+        "samples": 127,
+        "correct": 90
+      },
+      "type3": {
+        "samples": 16,
+        "correct": 14
+      },
+      "type6": {
+        "samples": 18,
+        "correct": 11
+      }
+    },
+    "gained": 31,
+    "lost": 2,
+    "median_ms_single_crop": 13.8
+  },
+  "chosen": "ocr_plus_b_rect"
+}

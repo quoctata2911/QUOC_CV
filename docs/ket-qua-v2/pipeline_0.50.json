@@ -1,0 +1,99 @@
+{
+  "threshold": 0.5,
+  "demo_bike": {
+    "helmets": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 5,
+      "fn": 5,
+      "with_bike": 3,
+      "positive_with_plate_label": 5,
+      "positive_with_matching_plate": 0,
+      "images": 10,
+      "positive_with_bare_head": 3
+    },
+    "edge": {
+      "tp": 9,
+      "fp": 0,
+      "tn": 63,
+      "fn": 165,
+      "with_bike": 92,
+      "positive_with_plate_label": 0,
+      "positive_with_matching_plate": 0,
+      "images": 237,
+      "positive_with_bare_head": 141
+    }
+  },
+  "demo_groups": {
+    "helmets": {
+      "tp": 3,
+      "fp": 1,
+      "tn": 4,
+      "fn": 2,
+      "with_bike": 10,
+      "positive_with_plate_label": 5,
+      "positive_with_matching_plate": 2,
+      "images": 10,
+      "positive_with_bare_head": 3
+    },
+    "edge": {
+      "tp": 139,
+      "fp": 2,
+      "tn": 61,
+      "fn": 35,
+      "with_bike": 236,
+      "positive_with_plate_label": 0,
+      "positive_with_matching_plate": 0,
+      "images": 237,
+      "positive_with_bare_head": 141
+    }
+  },
+  "selected_bike": {
+    "helmets": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 5,
+      "fn": 4,
+      "with_bike": 8,
+      "positive_with_plate_label": 5,
+      "positive_with_matching_plate": 0,
+      "images": 10,
+      "positive_with_bare_head": 3
+    },
+    "edge": {
+      "tp": 77,
+      "fp": 2,
+      "tn": 61,
+      "fn": 97,
+      "with_bike": 225,
+      "positive_with_plate_label": 0,
+      "positive_with_matching_plate": 0,
+      "images": 237,
+      "positive_with_bare_head": 158
+    }
+  },
+  "selected_groups": {
+    "helmets": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 5,
+      "fn": 3,
+      "with_bike": 10,
+      "positive_with_plate_label": 5,
+      "positive_with_matching_plate": 1,
+      "images": 10,
+      "positive_with_bare_head": 3
+    },
+    "edge": {
+      "tp": 157,
+      "fp": 4,
+      "tn": 59,
+      "fn": 17,
+      "with_bike": 237,
+      "positive_with_plate_label": 0,
+      "positive_with_matching_plate": 0,
+      "images": 237,
+      "positive_with_bare_head": 158
+    }
+  }
+}

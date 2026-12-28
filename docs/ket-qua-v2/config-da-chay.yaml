@@ -1,0 +1,62 @@
+# Nhật ký cấu hình, tổng hợp ngày 28/12/2026. Chương trình nhận tham số dòng lệnh.
+# Các đường dẫn và lệnh bên dưới dùng cho bản v2 cục bộ tại thư mục QUOC_CV.
+profile: runs/ocr_v2
+command: >-
+  python -m quoccv.infer data/samples/saigon.webm --profile runs/ocr_v2
+  --stride 1 --threshold 0.35 --imgsz 512 --bike-imgsz 960
+environment:
+  python: "3.12.7"
+  torch: "2.6.0"
+  cuda_build: "11.8"
+  ultralytics: "8.3.203"
+  gpu: NVIDIA GeForce RTX 3060
+video_run:
+  source: data/samples/saigon.webm
+  summary: outputs/ocr_v2_video/summary.json
+  report: outputs/ocr_v2_video/index.html
+  events: outputs/ocr_v2_video/events.csv
+  model_selection: runs/ocr_v2/selected.json
+  model_hashes: runs/ocr_v2/sha256.json
+  stride: 1
+  threshold: 0.35
+  imgsz: 512
+  bike_imgsz: 960
+  plate_imgsz: 384
+  private: false
+models:
+  helmet:
+    weights: weights/head_all.pt
+    init: weights/head_mix.pt
+    args: runs/head_all/args.yaml
+    dataset: data/head_all/data.yaml
+    images: {train: 1955, val: 242, test: 237}
+    train: {imgsz: 512, epochs: 8, batch: 16, optimizer: AdamW, lr0: 0.00045, freeze: 5, amp: true, seed: 42}
+  bike:
+    weights: weights/bike_all.pt
+    init: weights/bike.pt
+    args: runs/bike_all/args.yaml
+    dataset: data/helmets/vn/data.yaml
+    images: {train: 286, val: 56, test: 40}
+    train: {imgsz: 640, epochs: 10, batch: 12, optimizer: AdamW, lr0: 0.00045, freeze: 5, amp: true, seed: 42}
+  plate:
+    weights: weights/plate_mix.pt
+    init: weights/yolo11n.pt
+    args: runs/plate_mix/args.yaml
+    dataset: data/plate_mix/data.yaml
+    images: {train: 683, val: 60, test: 184}
+    train: {imgsz: 384, epochs: 12, batch: 16, optimizer: AdamW, lr0: 0.001, freeze: null, amp: false, seed: 42}
+  ocr:
+    weights: weights/ocr_v2.pt
+    selected: ocr_plus_b_rect
+    init: weights/ocr.pt
+    args: runs/ocr_plus_b/settings.json
+    dataset: {train: data/ocr/train.csv, val: data/ocr/val.csv, test: data/ocr/test.csv}
+    real_images: {train: 1419, val: 183, test: 161}
+    train: {width: 128, height: 64, epochs: 55, lr: 0.0015, seed: 121, synthetic_count: 24000}
+    rectifier: {synthetic_total: 16000, synthetic_val: 512}
+    generator_scripts: [scripts/train_ocr_plus.py, scripts/train_corners.py]
+    recipe: docs/ocr-v2.md
+evaluation:
+  detectors: runs/full_comparison/results.json
+  ocr: runs/ocr_v2/comparison.json
+  video: outputs/ocr_v2_video/summary.json

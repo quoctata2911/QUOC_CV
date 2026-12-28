@@ -1,0 +1,28 @@
+{
+  "video": "saigon.webm",
+  "fps": 30.0,
+  "frames": 1403,
+  "tracks": 456,
+  "alerts": 7,
+  "plates_confirmed": 1,
+  "stride": 1,
+  "private": false,
+  "elapsed_seconds": 190.79,
+  "helmet": "head_all.pt",
+  "bike": "bike_all.pt",
+  "plate": "plate_mix.pt",
+  "ocr": "ocr_v2.pt",
+  "threshold": 0.35,
+  "imgsz": 512,
+  "bike_imgsz": 960,
+  "diagnostics": {
+    "bike_frames": {
+      "visible": 3174,
+      "bare": 68,
+      "unknown": 3499
+    },
+    "plate_proposals": 60,
+    "ocr_crops": 39,
+    "ocr_eligible": 24
+  }
+}

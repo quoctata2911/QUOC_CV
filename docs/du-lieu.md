@@ -37,4 +37,4 @@ Các số dưới đây đếm ảnh đã qua bước kiểm tra. Mỗi hàng bi
 
 - Gajjar và cộng sự (2026), *EdgeVision Dataset*, v1, DOI [10.17632/j82bnw7gsr.1](https://doi.org/10.17632/j82bnw7gsr.1), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Bản `data/edge/LICENSE.txt` đi kèm nguồn. Các thay đổi nêu trên áp dụng cả khi dùng phần ảnh trong tập ghép.
 - Người đăng Kaggle ghi Apache 2.0 cho Aneesarom, CDLA Sharing 1.0 cho hquan345, MIT cho hai nguồn biển số. Thông tin này chưa xác nhận quyền đối với từng ảnh hoặc dữ liệu cá nhân trong ảnh.
-- Xem [nguồn Wikimedia và giấy phép CC BY-SA 4.0](vn-audit.md) cho video, ảnh mẫu và ghi chú về bản đã xử lý. Xem [điều khoản Ultralytics](https://www.ultralytics.com/license) cho YOLO. Dữ liệu, trọng số, ảnh cắt và các báo cáo cục bộ nằm ngoài Git.
+- Xem [nguồn Wikimedia và giấy phép CC BY-SA 4.0](vn-audit.md) cho video, ảnh mẫu và ghi chú về bản đã xử lý. Xem [điều khoản Ultralytics](https://www.ultralytics.com/license) cho YOLO. Git lưu [kết quả tổng hợp và bản minh họa đã làm mờ](ket-qua-v2/README.md). Dữ liệu huấn luyện, trọng số và ảnh biển số gốc nằm ngoài Git.
